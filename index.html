@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Пастельное Судоку 🌿</title>
+    <style>
+        body {
+            background-color: #e8f5e9;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 90vh;
+        }
+        
+        .menu {
+            margin-bottom: 25px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        button {
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #000;
+            transition: transform 0.1s, opacity 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            flex: 1;
+        }
+        
+        button:active { transform: scale(0.95); }
+        #btn-easy { background-color: #a5d6a7; }
+        #btn-medium { background-color: #81c784; }
+        #btn-hard { background-color: #66bb6a; }
+        
+        /* ИСПРАВЛЕННЫЙ КВАДРАТНЫЙ КОНТЕЙНЕР */
+        #sudoku-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            border: 4px solid #2e7d32;
+            border-radius: 4px;
+            
+            /* Делает поле адаптивным квадратом */
+            width: 95vw;
+            height: 95vw;
+            max-width: 450px;
+            max-height: 450px;
+            
+            background-color: #2e7d32;
+            gap: 3px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        
+        .block-3x3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 1px;
+            background-color: #2e7d32;
+        }
+        
+        input {
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            border: none;
+            text-align: center;
+            font-size: calc(14px + 1.5vw); /* Размер шрифта подстраивается под экран */
+            font-weight: bold;
+            color: #000000;
+            padding: 0;
+            outline: none;
+        }
+        
+        /* Ограничение размера шрифта на больших ПК */
+        @media (min-width: 500px) {
+            input { font-size: 26px; }
+        }
+
+        .cell-1 { background-color: #f1f8e9; }
+        .cell-2 { background-color: #dcedc8; }
+        .cell-static { background-color: #c5e1a5; }
+        .cell-correct { background-color: #a5d6a7 !important; }
+        .cell-wrong { background-color: #ef9a9a !important; }
+        
+        /* Модальное окно победы */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            align-items: center; justify-content: center;
+            backdrop-filter: blur(3px);
+        }
+        .modal-content {
+            background-color: #e8f5e9;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 320px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .modal h2 { color: #2e7d32; margin-top: 15px; font-size: 24px; }
+        .modal p { color: #1b4d3e; font-size: 16px; margin-bottom: 25px; }
+        .modal button { background-color: #4caf50; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="menu">
+        <button id="btn-easy" onclick="startNewGame(0.4)">🌿 Легко</button>
+        <button id="btn-medium" onclick="startNewGame(0.6)">🏡 Средно</button>
+        <button id="btn-hard" onclick="startNewGame(0.8)">⛰️ Сложно</button>
+    </div>
+
+    <div id="sudoku-grid"></div>
+
+    <div id="win-modal" class="modal">
+        <div class="modal-content">
+            <div style="font-size: 50px;">🌲 🦊 🏆 🍃</div>
+            <h2>ВЕЛИКОЛЕПНО!</h2>
+            <p>Вы успешно решили это Судоку!</p>
+            <button onclick="closeModal()">Следующий уровень 🔄</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
